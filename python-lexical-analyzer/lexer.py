@@ -49,6 +49,10 @@ class Lexer:
             if self.state == 1:
                 self.loc = self.file.tell()
                 ch = self.get_next_char()
+                if self.is_space(ch):
+                    continue
+                if not ch:
+                    break
 
                 if self.is_letter(ch):
                     token_buffer.append(ch)
